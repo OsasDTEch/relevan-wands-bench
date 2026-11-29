@@ -20,6 +20,16 @@ I loaded 16,102 Wayfair products from the public [WANDS dataset](https://github.
 - Relevan's docs say feedback grades do not change ranking yet, so this measures the ranking as shipped. All 50 human-labelled judgments were sent back as `search_judgment` feedback with `source: "eval"`, so the data is there when learning switches on.
 - Next experiment: per-field weighting, and a cleaned features field (colour and style only).
 
+## Head to head
+
+| Engine | Clean | With a typo |
+|---|---|---|
+| Relevan | **0.598** | 0.505 |
+| Meilisearch | 0.580 | **0.555** |
+| BM25 (rank_bm25) | 0.593 | 0.389 |
+
+Relevan ranks best, Meilisearch survives typos best. Details in [COMPARISON.md](COMPARISON.md).
+
 ## Stress test
 
 See [FINDINGS.md](FINDINGS.md): typos, odd inputs, feedback validation, filters, paging and latency.
