@@ -13,6 +13,8 @@ I loaded 16,102 Wayfair products from the public [WANDS dataset](https://github.
 
 **Update 30 Nov 2026:** Relevan applied a baseline tune to this index. Re-run on the same 50 queries: clean 0.598 → 0.623, with a typo 0.505 → 0.548. Details in [TUNED.md](TUNED.md).
 
+**Update 4 Dec 2026:** Controlled test of Relevan's feedback loop: 105 feedback events accepted, no ranking change after 34 hours. Details in [FEEDBACK_TEST.md](FEEDBACK_TEST.md).
+
 - With no tuning at all, Relevan beats a plain BM25 baseline by about 4% on the four text fields, winning 25 queries and losing 20.
 - Adding the product features field helped colour and style queries ("turquoise chair" 0.15 to 0.21, "drum picture" 0.00 to 0.14, "feather wall art" 0.63 to 0.79) but hurt others ("beds that have leds" 0.46 to 0.11, "low profile loveseat recliner" 0.53 to 0.30). The features text is full of dimensions and spec noise, so treating it with the same weight as the product name costs as much as it gains.
 - Hardest queries for both systems: style and colour intent ("70s inspired furniture", "teal chair"). Relevan copes well with messy typed queries: "desk for kids tjat ate 10 year old" scores 0.75, rising to 0.87 with features.
